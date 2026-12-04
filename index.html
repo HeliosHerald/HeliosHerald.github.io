@@ -392,23 +392,10 @@
   .links a:hover { color: #FFF; border-bottom-color: #FFF; }
   .ask-grid.connect { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); align-items: center; }
   .links-right { justify-items: end; text-align: right; }
-  .stamp-wrap { display: flex; align-items: center; min-height: 100%; }
-  .stamp {
-    display: inline-block;
-    font-family: 'Fraunces', Georgia, serif;
-    font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 144;
-    font-weight: 700; letter-spacing: -.02em; line-height: .92;
-    font-size: clamp(2.4rem, 6.5vw, 4.4rem);
-    color: #FCF4E7;
-    border: 3px solid rgba(252,244,231,.82);
-    border-radius: 7px;
-    padding: .28em .42em .32em;
-    transform: rotate(-6deg);
-    box-shadow: 0 2px 0 rgba(0,0,0,.08);
-  }
+  .ask h2.connect-h { font-size: clamp(2.6rem, 6.5vw, 4.2rem); line-height: .98; letter-spacing: -.03em; margin: 0; align-self: center; }
   @media (max-width: 46rem) {
     .links-right { justify-items: start; text-align: left; }
-    .stamp-wrap { justify-content: flex-start; margin-bottom: 1.5rem; }
+    .ask h2.connect-h { margin-bottom: 1.25rem; }
   }
 
   /* ── projects ───────────────────────────────── */
@@ -1483,7 +1470,7 @@
   /* business-card face */
   .bizcard { padding: clamp(2.4rem,5.5vw,3.2rem) clamp(1.6rem,4vw,2.4rem) clamp(2rem,4.5vw,2.6rem); text-align: center; }
   .bizcard-head { position: relative; display: inline-block; }
-  .bizcard-leaf { position: absolute; left: -1.15rem; top: -1.35rem; width: 2.5rem; height: 2.5rem; color: #1F1B16; transform: rotate(-16deg); }
+  .bizcard-leaf { position: absolute; left: -.5rem; top: -2.15rem; width: 2.75rem; height: 2.85rem; color: #1F1B16; transform: rotate(-8deg); }
   .bizcard-name {
     display: block;
     font-family: 'Fraunces', Georgia, serif;
@@ -1643,6 +1630,7 @@
       <g transform="translate(35.6,12.6) rotate(181) scale(0.90)"><use href="#lf-8"/></g>
       <g transform="translate(43.2,9.8) rotate(-38) scale(0.74)"><use href="#lf-2"/></g>
     </g>
+    <symbol id="biz-leaf" viewBox="0 0 96.14 100"><path d="M72.96 0.0 69.74 0.0 68.45 1.5 68.67 5.58 67.17 11.8 65.45 16.09 63.3 19.53 60.09 23.18 52.15 29.18 48.71 33.05 45.28 31.12 39.27 30.26 36.27 29.18 24.25 21.24 19.53 19.1 12.88 16.95 9.23 15.02 6.22 12.88 5.15 12.45 2.36 12.45 1.07 13.3 0.64 14.16 0.64 16.74 1.5 19.1 1.5 20.39 4.94 30.69 8.37 38.63 8.8 41.63 9.44 43.13 9.66 46.78 7.94 51.72 7.94 55.36 9.87 59.66 11.8 62.45 14.59 65.45 14.59 66.31 13.52 68.24 10.52 72.1 5.79 74.89 0.64 76.82 0.0 77.9 0.21 81.76 7.3 88.41 11.37 90.56 17.17 92.06 20.17 92.06 23.18 92.92 25.11 93.99 28.11 97.64 30.47 98.71 31.97 98.93 33.26 100.0 38.41 100.0 39.48 98.93 43.78 98.5 48.93 96.57 52.36 93.56 54.51 90.34 55.79 87.12 56.87 86.48 57.94 87.12 60.73 90.34 62.23 90.99 63.3 92.06 62.02 100.0 69.1 100.0 69.1 87.77 68.24 87.34 66.09 87.34 63.95 85.19 64.81 83.91 69.1 83.26 69.1 78.33 65.02 78.11 59.87 79.61 58.37 79.61 56.01 78.54 54.72 77.25 54.51 76.39 60.52 71.24 66.74 68.24 69.96 66.09 70.6 65.02 70.39 62.02 69.74 61.59 67.6 61.59 64.81 63.52 59.23 66.09 55.36 68.67 51.72 71.89 50.64 71.46 51.29 69.31 53.86 66.52 57.08 64.38 59.66 63.52 62.23 61.16 63.95 58.58 65.02 56.01 65.24 53.22 64.16 51.72 61.8 51.72 60.52 53.0 60.09 55.15 58.37 57.94 54.72 60.52 53.43 60.73 49.36 63.52 47.21 66.09 46.35 68.24 45.28 68.67 42.92 65.88 42.92 62.88 41.85 61.59 40.77 58.8 41.2 55.58 40.34 50.64 38.63 44.64 37.34 43.35 34.98 43.35 33.91 44.21 33.91 46.78 36.27 54.72 36.05 58.37 35.19 58.37 33.05 56.22 30.04 54.72 26.61 52.15 24.89 51.93 22.75 52.58 22.53 54.94 23.39 56.44 28.54 59.44 31.12 61.8 33.05 63.09 36.7 64.59 37.98 66.09 39.06 69.96 43.35 74.46 44.21 74.89 44.64 75.97 43.99 76.61 40.99 77.68 38.41 77.68 37.34 78.11 34.12 77.68 31.97 76.82 26.82 76.82 25.97 77.9 25.97 79.83 26.39 80.47 28.11 81.33 32.4 81.76 33.69 82.4 36.27 82.83 40.13 82.62 42.06 81.76 45.49 81.33 49.57 79.83 51.72 81.97 52.15 83.05 50.64 86.7 48.07 90.34 45.28 92.7 42.49 93.78 38.2 94.42 37.55 94.85 33.91 94.42 31.12 93.13 29.4 90.99 27.04 89.06 21.67 87.55 15.24 86.7 10.94 84.55 6.65 80.69 6.44 80.04 6.87 79.4 10.09 78.54 13.73 76.39 15.02 75.11 17.38 71.46 17.81 70.17 18.88 69.1 24.03 71.46 28.11 71.89 30.04 72.53 32.4 72.32 33.05 70.6 32.83 69.1 31.97 68.03 25.54 66.52 21.89 64.59 15.67 58.8 13.52 55.58 12.88 54.08 12.88 52.58 13.95 49.57 13.95 41.85 13.52 40.99 13.09 37.12 12.23 34.33 9.44 28.33 9.23 27.04 7.51 23.82 6.44 20.17 7.3 19.74 10.94 21.67 15.45 22.96 19.96 24.89 25.11 27.9 29.4 31.33 34.55 34.12 40.13 35.62 42.7 35.62 44.21 36.27 45.92 37.77 46.35 38.63 45.92 44.42 45.06 46.57 45.06 50.0 46.14 50.86 47.42 50.86 49.36 49.36 50.64 46.57 51.07 44.85 50.86 43.78 51.5 41.85 51.5 39.7 52.79 36.27 53.86 34.55 56.44 31.97 61.37 28.54 66.95 22.96 69.1 19.53 69.1 18.45 69.96 17.17 71.46 13.09 71.89 10.3 72.53 9.44 72.96 9.44 76.61 15.88 77.68 19.1 79.61 22.96 79.61 24.25 81.33 29.61 81.55 34.55 82.19 35.84 82.19 39.7 81.55 41.2 81.76 42.27 81.33 44.85 79.4 51.29 77.47 55.58 77.47 58.37 78.11 59.23 80.26 60.3 87.12 60.52 89.06 60.09 89.91 60.94 88.41 64.16 83.91 70.17 80.47 73.61 76.61 75.75 86.27 75.75 91.42 69.1 93.56 64.59 95.28 62.45 96.14 60.09 95.92 58.37 95.28 57.08 92.92 55.15 83.91 55.36 83.48 54.94 86.27 44.85 86.27 42.7 86.7 41.42 86.7 33.91 86.27 33.05 86.27 30.04 85.62 28.54 84.12 21.03 81.12 13.52 76.18 4.29Z" fill="currentColor" fill-rule="evenodd"/></symbol>
     </defs>
 </svg>
 
@@ -1782,8 +1770,7 @@
 <div class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
   <div class="wrap">
     <div class="intro" style="max-width:44rem; margin-bottom:clamp(2.5rem,6vw,4rem);">
-      <div class="ghosts" aria-hidden="true"><span>ANIMATOR</span><span>ANIMATOR</span><span>ANIMATOR</span></div>
-      <p class="label" style="margin-bottom:1.1rem;">Making ground where strangers become neighbors</p>
+      <div class="ghosts" aria-hidden="true"><span>COMMUNITY</span><span>COMMUNITY</span><span>COMMUNITY</span></div>
       <h1>Arts manager and community organizer.</h1>
       <p class="sub">Handwritten letters, hidden clues, street interviews &mdash; I bridge gaps and create connections through public programming. Every neighborhood has hidden potential; it just needs a reason to bloom.</p>
     </div>
@@ -1827,7 +1814,7 @@
     <div class="ask">
       <svg class="sprig ivy sprig-tr" viewBox="-26 -18 100 88" fill="none" aria-hidden="true" focusable="false"><use href="#ivy-sprig"/></svg>
       <div class="ask-grid connect">
-        <div class="stamp-wrap"><span class="stamp">Let&rsquo;s connect</span></div>
+        <h2 class="connect-h">Let&rsquo;s connect</h2>
         <ul class="links links-right">
           <li><a href="mailto:krammeltristan@gmail.com">
             <span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -2048,7 +2035,7 @@
     <div class="sec-head">
       <div class="ghosts" aria-hidden="true"><span>RESUME</span><span>RESUME</span><span>RESUME</span></div>
       <h2>Experience</h2>
-      <a class="download" href="assets/documents/Tristan%20Krammel%20Resume%20December%202026.pdf" download>Download PDF resume</a>
+      <a class="download" href="assets/documents/Tristan-Krammel-Resume.pdf" download>Download PDF resume</a>
     </div>
 
     <div class="cv-block">
@@ -2261,7 +2248,7 @@
         <div class="nametag bizcard">
           <span class="nametag-punch"></span>
           <div class="bizcard-head">
-            <svg class="bizcard-leaf ivy" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-4"/></svg>
+            <svg class="bizcard-leaf" viewBox="0 0 96.14 100" aria-hidden="true" focusable="false"><use href="#biz-leaf"/></svg>
             <span class="bizcard-name">Tristan</span>
           </div>
           <p class="bizcard-role">Community arts organizer</p>
