@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Karla:ital,wght@0,300..700;1,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Karla:ital,wght@0,300..700;1,300..600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <style>
   :root {
     --loam:       #1F1B16;   /* ink */
@@ -392,10 +392,12 @@
   .links a:hover { color: #FFF; border-bottom-color: #FFF; }
   .ask-grid.connect { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); align-items: center; }
   .links-right { justify-items: end; text-align: right; }
-  .ask h2.connect-h { font-size: clamp(2.6rem, 6.5vw, 4.2rem); line-height: .98; letter-spacing: -.03em; margin: 0; align-self: center; }
+  .connect-left { align-self: center; }
+  .ask h2.connect-h { font-size: clamp(2.6rem, 6.5vw, 4.2rem); line-height: .98; letter-spacing: -.03em; margin: 0; }
+  .connect-sub { font-family: 'Fraunces', Georgia, serif; color: rgba(252,244,231,.85); font-size: clamp(1rem, 1.7vw, 1.2rem); line-height: 1.45; margin: .9rem 0 0; max-width: 32ch; }
   @media (max-width: 46rem) {
     .links-right { justify-items: start; text-align: left; }
-    .ask h2.connect-h { margin-bottom: 1.25rem; }
+    .connect-left { margin-bottom: 1.5rem; }
   }
 
   /* ── projects ───────────────────────────────── */
@@ -1467,27 +1469,18 @@
   }
   .nametag-role { margin: .8rem 0 0; }
   .nametag .sprig { width: 7rem; left: -2.1rem; bottom: -1.9rem; }
-  /* business-card face */
-  .bizcard { padding: clamp(2.4rem,5.5vw,3.2rem) clamp(1.6rem,4vw,2.4rem) clamp(2rem,4.5vw,2.6rem); text-align: center; }
-  .bizcard-head { position: relative; display: inline-block; }
-  .bizcard-leaf { position: absolute; left: -.5rem; top: -2.15rem; width: 2.75rem; height: 2.85rem; color: #1F1B16; transform: rotate(-8deg); }
-  .bizcard-name {
-    display: block;
-    font-family: 'Fraunces', Georgia, serif;
-    font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 144;
-    font-weight: 600; font-size: clamp(2.9rem, 8vw, 4rem);
-    line-height: .95; letter-spacing: -.02em; color: #1F1B16;
-  }
+  /* business-card face — mirrors the printed card (IM Fell English) */
+  .bizcard { padding: clamp(2.6rem,6vw,3.6rem) clamp(1.6rem,4vw,2.4rem) clamp(2.2rem,5vw,3rem); text-align: center; }
+  .bizcard-wordmark { display: block; width: min(16rem, 84%); height: auto; margin: 0 auto; }
   .bizcard-role {
-    font-family: 'Fraunces', Georgia, serif;
-    font-variation-settings: 'SOFT' 24, 'WONK' 0, 'opsz' 40;
-    font-weight: 500; font-size: clamp(1.05rem, 2.7vw, 1.4rem);
-    color: #1F1B16; margin: .4rem 0 0; letter-spacing: .005em;
+    font-family: 'IM Fell English', Georgia, serif;
+    font-weight: 400; font-size: clamp(1.25rem, 3.4vw, 1.7rem);
+    color: #1F1B16; margin: .15rem 0 0; letter-spacing: .005em;
   }
   .bizcard-sub {
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 500; font-size: .95rem; line-height: 1.35;
-    color: #6B6151; margin: 1.6rem 0 0;
+    font-family: 'IM Fell English', Georgia, serif;
+    font-weight: 400; font-size: clamp(1rem, 2.4vw, 1.15rem); line-height: 1.4;
+    color: #3F382D; margin: 1.6rem 0 0;
   }
 
   .contact-cols {
@@ -1814,7 +1807,10 @@
     <div class="ask">
       <svg class="sprig ivy sprig-tr" viewBox="-26 -18 100 88" fill="none" aria-hidden="true" focusable="false"><use href="#ivy-sprig"/></svg>
       <div class="ask-grid connect">
-        <h2 class="connect-h">Let&rsquo;s connect</h2>
+        <div class="connect-left">
+          <h2 class="connect-h">Let&rsquo;s connect</h2>
+          <p class="connect-sub">Mentors, collaborators, fellow organizers&mdash;I&rsquo;d love to meet you.</p>
+        </div>
         <ul class="links links-right">
           <li><a href="mailto:krammeltristan@gmail.com">
             <span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -2247,10 +2243,7 @@
       <div class="framed">
         <div class="nametag bizcard">
           <span class="nametag-punch"></span>
-          <div class="bizcard-head">
-            <svg class="bizcard-leaf" viewBox="0 0 96.14 100" aria-hidden="true" focusable="false"><use href="#biz-leaf"/></svg>
-            <span class="bizcard-name">Tristan</span>
-          </div>
+          <img class="bizcard-wordmark" src="assets/logos/tristan-wordmark.png" alt="Tristan">
           <p class="bizcard-role">Community arts organizer</p>
           <p class="bizcard-sub">MA Arts Management Student<br>American University</p>
         </div>
