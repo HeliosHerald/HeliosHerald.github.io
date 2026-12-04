@@ -1472,17 +1472,17 @@
   .nametag-role { margin: .8rem 0 0; }
   .nametag .sprig { width: 7rem; left: -2.1rem; bottom: -1.9rem; }
   /* business-card face — mirrors the printed card (IM Fell English) */
-  .bizcard { padding: clamp(2.6rem,6vw,3.6rem) clamp(1.6rem,4vw,2.4rem) clamp(2.2rem,5vw,3rem); text-align: center; }
-  .bizcard-wordmark { display: block; width: min(16rem, 84%); height: auto; margin: 0 auto; }
+  .bizcard { aspect-ratio: 1.75 / 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 1.3rem 1.8rem; }
+  .bizcard-wordmark { display: block; width: min(13rem, 64%); height: auto; margin: 0 auto; }
   .bizcard-role {
     font-family: 'IM Fell English', Georgia, serif;
-    font-weight: 400; font-size: clamp(1.25rem, 3.4vw, 1.7rem);
-    color: #1F1B16; margin: .15rem 0 0; letter-spacing: .005em;
+    font-weight: 400; font-size: clamp(1.05rem, 2.9vw, 1.4rem);
+    color: #1F1B16; margin: .25rem 0 0; letter-spacing: .005em;
   }
   .bizcard-sub {
     font-family: 'IM Fell English', Georgia, serif;
-    font-weight: 400; font-size: clamp(1rem, 2.4vw, 1.15rem); line-height: 1.4;
-    color: #3F382D; margin: 1.6rem 0 0;
+    font-weight: 400; font-size: clamp(.88rem, 2.1vw, 1.02rem); line-height: 1.35;
+    color: #3F382D; margin: .95rem 0 0;
   }
 
   .contact-cols {
