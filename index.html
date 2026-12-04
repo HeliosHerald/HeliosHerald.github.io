@@ -390,6 +390,26 @@
   .links .ci { flex: none; display: inline-flex; }
   .links .ci svg { width: 20px; height: 20px; display: block; }
   .links a:hover { color: #FFF; border-bottom-color: #FFF; }
+  .ask-grid.connect { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); align-items: center; }
+  .links-right { justify-items: end; text-align: right; }
+  .stamp-wrap { display: flex; align-items: center; min-height: 100%; }
+  .stamp {
+    display: inline-block;
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 144;
+    font-weight: 700; letter-spacing: -.02em; line-height: .92;
+    font-size: clamp(2.4rem, 6.5vw, 4.4rem);
+    color: #FCF4E7;
+    border: 3px solid rgba(252,244,231,.82);
+    border-radius: 7px;
+    padding: .28em .42em .32em;
+    transform: rotate(-6deg);
+    box-shadow: 0 2px 0 rgba(0,0,0,.08);
+  }
+  @media (max-width: 46rem) {
+    .links-right { justify-items: start; text-align: left; }
+    .stamp-wrap { justify-content: flex-start; margin-bottom: 1.5rem; }
+  }
 
   /* ── projects ───────────────────────────────── */
 
@@ -596,6 +616,8 @@
   }
   .ghosts span:nth-child(2) { opacity: .5; }
   .ghosts span:nth-child(3) { opacity: .22; }
+  .work-intro { color: #F8F2E6; text-shadow: 0 1px 2px rgba(18,13,9,.6), 0 2px 16px rgba(18,13,9,.5); }
+  body[data-tab="projects"] .sec-head .ghosts span:nth-child(3) { opacity: .12; }
 
   /* ── heavier display voice ── */
 
@@ -1458,13 +1480,35 @@
   }
   .nametag-role { margin: .8rem 0 0; }
   .nametag .sprig { width: 7rem; left: -2.1rem; bottom: -1.9rem; }
+  /* business-card face */
+  .bizcard { padding: clamp(2.4rem,5.5vw,3.2rem) clamp(1.6rem,4vw,2.4rem) clamp(2rem,4.5vw,2.6rem); text-align: center; }
+  .bizcard-head { position: relative; display: inline-block; }
+  .bizcard-leaf { position: absolute; left: -1.15rem; top: -1.35rem; width: 2.5rem; height: 2.5rem; color: #1F1B16; transform: rotate(-16deg); }
+  .bizcard-name {
+    display: block;
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 144;
+    font-weight: 600; font-size: clamp(2.9rem, 8vw, 4rem);
+    line-height: .95; letter-spacing: -.02em; color: #1F1B16;
+  }
+  .bizcard-role {
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: 'SOFT' 24, 'WONK' 0, 'opsz' 40;
+    font-weight: 500; font-size: clamp(1.05rem, 2.7vw, 1.4rem);
+    color: #1F1B16; margin: .4rem 0 0; letter-spacing: .005em;
+  }
+  .bizcard-sub {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500; font-size: .95rem; line-height: 1.35;
+    color: #6B6151; margin: 1.6rem 0 0;
+  }
 
   .contact-cols {
     display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
     gap: clamp(2.5rem, 7vw, 5rem); align-items: start;
   }
   .contact-block { margin-bottom: 2rem; }
-  .contact-block > .label { display: block; padding-bottom: .5rem; border-bottom: 1px solid var(--hairline); margin-bottom: .9rem; }
+  .contact-block > .label { display: block; padding-bottom: .5rem; border-bottom: 1px solid var(--hairline); margin-bottom: .9rem; font-size: .9rem; letter-spacing: .1em; }
   .contact-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
   .contact-lines a {
     font-family: 'Fraunces', Georgia, serif;
@@ -1782,10 +1826,9 @@
 
     <div class="ask">
       <svg class="sprig ivy sprig-tr" viewBox="-26 -18 100 88" fill="none" aria-hidden="true" focusable="false"><use href="#ivy-sprig"/></svg>
-      <h2>I&rsquo;m an emerging arts leader&mdash;I need allies.</h2>
-      <div class="ask-grid">
-        <p style="margin:0;">I&rsquo;d love to hear from potential mentors, collaborators, and practicing arts managers. Tell me: how can I maximize my employability in this field and gather the resources to help invigorate arts and culture?</p>
-        <ul class="links">
+      <div class="ask-grid connect">
+        <div class="stamp-wrap"><span class="stamp">Let&rsquo;s connect</span></div>
+        <ul class="links links-right">
           <li><a href="mailto:krammeltristan@gmail.com">
             <span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             krammeltristan@gmail.com</a></li>
@@ -1807,7 +1850,7 @@
     <div class="sec-head">
       <div class="ghosts" aria-hidden="true"><span>WORK</span><span>WORK</span><span>WORK</span></div>
       <h2>Things I&rsquo;ve built</h2>
-      <p style="max-width:var(--measure); margin:1rem 0 0; color:#F1E9DA;">Each of these started with a question I couldn&rsquo;t stop turning over. They take different shapes&mdash;a correspondence program, a scavenger hunt, a zine&mdash;but they&rsquo;re all after the same thing.</p>
+      <p class="work-intro" style="max-width:var(--measure); margin:1rem 0 0;">Each of these started with a question I couldn&rsquo;t stop turning over. They take different shapes&mdash;a correspondence program, a scavenger hunt, a zine&mdash;but they&rsquo;re all after the same thing.</p>
     </div>
 
     <div class="project-picker" role="list">
@@ -2005,7 +2048,7 @@
     <div class="sec-head">
       <div class="ghosts" aria-hidden="true"><span>RESUME</span><span>RESUME</span><span>RESUME</span></div>
       <h2>Experience</h2>
-      <a class="download" href="assets/documents/Tristan%20Krammel%20Resume%20August%202026%20-2.pdf" download>Download PDF resume</a>
+      <a class="download" href="assets/documents/Tristan%20Krammel%20Resume%20December%202026.pdf" download>Download PDF resume</a>
     </div>
 
     <div class="cv-block">
@@ -2063,11 +2106,11 @@
     <div class="cv-block">
       <span class="label">Leadership & service</span>
       <div class="cv-row"><div class="tendril" aria-hidden="true"><svg class="tendril-stem" viewBox="0 0 1000 24" preserveAspectRatio="none" fill="none"><path d="M0.0 13.0 C120.0 7.0 240.0 18.0 360.0 12.0 C480.0 6.0 600.0 17.0 720.0 11.0 C840.0 5.0 920.0 15.0 1000.0 10.0"/></svg><svg class="tl ivy" style="left:6.8%;top:-14.8px;--r:-30deg;--d:0.05s;width:26.0px;height:26.0px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-1"/></svg><svg class="tl ivy" style="left:20.2%;top:-4.7px;--r:215deg;--d:0.14s;width:17.7px;height:17.7px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-6"/></svg><svg class="tl ivy" style="left:33.8%;top:-11.0px;--r:-26deg;--d:0.24s;width:23.9px;height:23.9px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-3"/></svg><svg class="tl ivy" style="left:47.2%;top:-4.8px;--r:219deg;--d:0.33s;width:15.1px;height:15.1px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-1"/></svg><svg class="tl ivy" style="left:60.8%;top:-14.9px;--r:-33deg;--d:0.43s;width:27.6px;height:27.6px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-4"/></svg><svg class="tl ivy" style="left:74.2%;top:-10.7px;--r:206deg;--d:0.52s;width:20.8px;height:20.8px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-2"/></svg><svg class="tl tl-new ivy" style="left:85.8%;top:-6.9px;--r:-25deg;--d:0.60s;width:16.6px;height:16.6px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-7"/></svg><svg class="tl tl-new ivy" style="left:95.5%;top:-14.0px;--r:216deg;--d:0.67s;width:25.5px;height:25.5px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-3"/></svg></div>
-        <span class="label" style="padding-top:.25rem;">2025 – present</span>
+        <span class="label" style="padding-top:.25rem;">Nov 2025 – present</span>
         <div>
           <p class="cv-role">Co-President</p>
           <p class="cv-org">Emerging Arts Leaders Society, American University</p>
-          <p class="cv-desc">Helped restructure the organization following a leadership transition.</p>
+          <p class="cv-desc">Restructured the society after a leadership transition into four committee tracks&mdash;Financial Management, Marketing &amp; Communications, Programming &amp; Logistics, and General Consultants&mdash;and co-lead the General Consultants track. Drafted the guiding values: economic equity for artists, the protection of human authorship, cross-disciplinary collaboration, and art&rsquo;s role in a thriving society. Ran Connections Through Collage, a networking event in the Katzen Rotunda, from concept to close&mdash;anchored by a participatory collage guests built and hung on a clothesline.</p>
         </div>
       </div>
       <div class="cv-row"><div class="tendril" aria-hidden="true"><svg class="tendril-stem" viewBox="0 0 1000 24" preserveAspectRatio="none" fill="none"><path d="M0.0 13.0 C120.0 7.0 240.0 18.0 360.0 12.0 C480.0 6.0 600.0 17.0 720.0 11.0 C840.0 5.0 920.0 15.0 1000.0 10.0"/></svg><svg class="tl ivy" style="left:6.8%;top:-14.8px;--r:-30deg;--d:0.05s;width:26.0px;height:26.0px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-6"/></svg><svg class="tl ivy" style="left:20.2%;top:-4.7px;--r:215deg;--d:0.14s;width:17.7px;height:17.7px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-3"/></svg><svg class="tl ivy" style="left:33.8%;top:-11.0px;--r:-26deg;--d:0.24s;width:23.9px;height:23.9px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-1"/></svg><svg class="tl ivy" style="left:47.2%;top:-4.8px;--r:219deg;--d:0.33s;width:15.1px;height:15.1px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-4"/></svg><svg class="tl ivy" style="left:60.8%;top:-14.9px;--r:-33deg;--d:0.43s;width:27.6px;height:27.6px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-2"/></svg><svg class="tl ivy" style="left:74.2%;top:-10.7px;--r:206deg;--d:0.52s;width:20.8px;height:20.8px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-7"/></svg><svg class="tl tl-new ivy" style="left:85.8%;top:-6.9px;--r:-25deg;--d:0.60s;width:16.6px;height:16.6px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-3"/></svg><svg class="tl tl-new ivy" style="left:95.5%;top:-14.0px;--r:216deg;--d:0.67s;width:25.5px;height:25.5px" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-6"/></svg></div>
@@ -2215,19 +2258,20 @@
     <div class="contact-cols">
 
       <div class="framed">
-        <div class="nametag">
+        <div class="nametag bizcard">
           <span class="nametag-punch"></span>
-          <div class="nametag-banner">Hello, my name is</div>
-          <div class="nametag-body">
-            <p class="nametag-name">Tristan Krammel</p>
-            <p class="nametag-role label">Community organizer</p>
+          <div class="bizcard-head">
+            <svg class="bizcard-leaf ivy" viewBox="-13 -23.5 26 23.5" fill="none" aria-hidden="true" focusable="false"><use href="#lf-4"/></svg>
+            <span class="bizcard-name">Tristan</span>
           </div>
+          <p class="bizcard-role">Community arts organizer</p>
+          <p class="bizcard-sub">MA Arts Management Student<br>American University</p>
         </div>
         <svg class="sprig ivy" viewBox="-26 -18 100 88" fill="none" aria-hidden="true" focusable="false"><use href="#ivy-sprig"/></svg>
       </div>
 
       <div>
-        <p class="lede" style="margin:0 0 2rem;">It&rsquo;s always a bright moment when I meet someone who cares about art, community, and the spaces where they meet. Practitioners, organizers, funders, teachers, arts administrators&mdash;I&rsquo;d love to hear from you all.</p>
+        <p class="lede" style="margin:0 0 2rem;">It&rsquo;s always a bright moment when I meet someone who cares about art, community, and the spaces where they meet. I&rsquo;d love to hear from you!</p>
 
         <div class="contact-block">
           <span class="label">Reach me</span>
